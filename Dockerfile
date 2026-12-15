@@ -1,5 +1,4 @@
-# CHANGE THIS LINE:
-# FROM python:3.11.0-slim-buster
+# Use a modern, supported Debian base image
 FROM python:3.11-slim-bookworm
 
 # set work directory
@@ -9,27 +8,28 @@ WORKDIR /django
 ENV PYTHONDONTWRITEBYTECODE = 1
 ENV PYTHONUNBUFFERED = 1
 
-# Install system dependencies for mysqlclient and other packages
+# Install system dependencies for mysqlclient, psycopg2, and other C-extensions
 RUN apt-get update && apt-get install -y \
     default-libmysqlclient-dev \
     build-essential \
     pkg-config \
+    libpq-dev \
     && rm -rf /var/lib/apt/lists/*
 
-# install dependencies
+# Upgrade pip
 RUN pip install --upgrade pip
 
-# copy requirements first to leverage Docker cache
+# Copy requirements first to leverage Docker cache
 COPY requirements.txt requirements.txt
 
-# run this command to install all dependencies
+# Install Python dependencies
 RUN pip install -r requirements.txt
 
-# copy whole project to your docker home directory.
+# Copy the rest of the project
 COPY . .
 
-# port where the Django app runs
+# Expose port
 EXPOSE 8000
 
-# start server
+# Start server (Note: For production on Render, consider using gunicorn later)
 CMD python manage.py runserver 0.0.0.0:8000
