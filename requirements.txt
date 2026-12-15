@@ -18,7 +18,7 @@ dateparser==1.1.8
 defusedxml==0.7.1
 distlib==0.3.6
 dj-stripe==2.2.3
-Django==3.1
+Django==3.2.20
 django-admin-adminlte==1.0.5
 django-allauth==0.54.0
 django-ckeditor==6.5.1
@@ -117,6 +117,6 @@ typing_extensions==4.4.0
 tzdata==2023.2
 tzlocal==5.0.1
 urllib3==1.26.12
-uuid==1.30
+
 wcwidth==0.2.6
 wsproto==1.2.0
