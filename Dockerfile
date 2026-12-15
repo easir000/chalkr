@@ -1,5 +1,6 @@
-# base image
-FROM python:3.11.0-slim-buster
+# CHANGE THIS LINE:
+# FROM python:3.11.0-slim-buster
+FROM python:3.11-slim-bookworm
 
 # set work directory
 WORKDIR /django
@@ -9,9 +10,7 @@ ENV PYTHONDONTWRITEBYTECODE = 1
 ENV PYTHONUNBUFFERED = 1
 
 # Install system dependencies for mysqlclient and other packages
-# Using --fix-missing and updating indices to avoid exit code 100
-RUN apt-get update --fix-missing && \
-    apt-get install -y --no-install-recommends \
+RUN apt-get update && apt-get install -y \
     default-libmysqlclient-dev \
     build-essential \
     pkg-config \
@@ -33,3 +32,4 @@ COPY . .
 EXPOSE 8000
 
 # start server
+CMD python manage.py runserver 0.0.0.0:8000
