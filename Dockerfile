@@ -9,7 +9,9 @@ ENV PYTHONDONTWRITEBYTECODE = 1
 ENV PYTHONUNBUFFERED = 1
 
 # Install system dependencies for mysqlclient and other packages
-RUN apt-get update && apt-get install -y \
+# Using --fix-missing and updating indices to avoid exit code 100
+RUN apt-get update --fix-missing && \
+    apt-get install -y --no-install-recommends \
     default-libmysqlclient-dev \
     build-essential \
     pkg-config \
@@ -31,4 +33,3 @@ COPY . .
 EXPOSE 8000
 
 # start server
-CMD python manage.py runserver 0.0.0.0:8000
